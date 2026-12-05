@@ -1,0 +1,14 @@
+{
+  "name": "Furoo live demo",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteUser": "node",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Furoo demo", "onAutoForward": "silent" }
+  },
+  "postCreateCommand": "bash .devcontainer/build-demo.sh",
+  "postStartCommand": "bash .devcontainer/start-demo.sh",
+  "hostRequirements": { "cpus": 2, "memory": "4gb" }
+}
