@@ -1,0 +1,37 @@
+{
+  "name": "multibranch-retail",
+  "private": true,
+  "description": "Multi-tenant SaaS for multi-branch clothing retailers: tenancy with Postgres RLS, dynamic RBAC, branches & warehouses, size x colour catalogue, offline-first POS with idempotent sync.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web",
+    "apps/pos"
+  ],
+  "scripts": {
+    "build": "npm run build -w @mbr/shared && npm run build -w @mbr/api && npm run build -w @mbr/web && npm run build -w @mbr/pos",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run build -w @mbr/shared && npm run test -w @mbr/api && npm run test -w @mbr/pos",
+    "db:local": "npm run db:local -w @mbr/api",
+    "db:migrate": "npm run migrate -w @mbr/api",
+    "db:seed": "npm run seed -w @mbr/api",
+    "dev:api": "npm run dev -w @mbr/api",
+    "dev:web": "npm run dev -w @mbr/web",
+    "format": "prettier --write .",
+    "dev:pos": "npm run dev -w @mbr/pos"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

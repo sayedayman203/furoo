@@ -1,0 +1,46 @@
+{
+  "name": "@mbr/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NestJS API: tenancy, auth, dynamic RBAC, locations and catalogue on PostgreSQL with Row-Level Security.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/main.js",
+    "dev": "node scripts/dev.mjs",
+    "migrate": "node --env-file-if-exists=../../.env dist/database/cli/migrate.js",
+    "seed": "node --env-file-if-exists=../../.env dist/database/cli/seed.js",
+    "test": "jest --runInBand",
+    "db:local": "node scripts/local-postgres.mjs"
+  },
+  "dependencies": {
+    "@mbr/shared": "0.1.0",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/throttler": "^6.4.0",
+    "bullmq": "^5.81.6",
+    "exceljs": "^4.4.0",
+    "kysely": "^0.28.0",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.13.0",
+    "@swc/jest": "^0.2.39",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.15.0",
+    "@types/supertest": "^6.0.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "jest": "^30.0.0",
+    "supertest": "^7.1.0"
+  }
+}

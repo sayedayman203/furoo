@@ -1,0 +1,28 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# secrets and local environment (keep only the template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+api.env
+.admin-pw
+
+# local hosting stack / database data (lives outside the repo, ignored anyway)
+/hosting/
+/pg/
+/pgdata/
+
+# runtime files: report exports, expense receipt uploads, logs
+var/
+**/var/
+/storage/
+/exports/
+/uploads/
+*.log
+.local/

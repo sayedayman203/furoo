@@ -1,0 +1,26 @@
+{
+  "name": "@mbr/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contracts shared by API and web: permission catalogue, validation schemas, currencies, tenant settings.",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node ../../scripts/mark-module-type.mjs dist/cjs commonjs && node ../../scripts/mark-module-type.mjs dist/esm module",
+    "typecheck": "tsc -p tsconfig.esm.json --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  }
+}

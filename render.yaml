@@ -1,0 +1,53 @@
+# Render Blueprint — Furoo / فروع live demo.
+# One free Docker web service (API + back office at / + till PWA at /pos/).
+# The database is a Supabase project (free), NOT Render Postgres: paste its
+# Session pooler connection string into DATABASE_ADMIN_URL when Render asks.
+# Step-by-step: DEPLOY_RENDER.md.
+# Repo: https://github.com/sayedayman203/furoo (branch main)
+services:
+  - type: web
+    name: furoo-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    repo: https://github.com/sayedayman203/furoo
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      # Supabase -> Connect -> Session pooler (port 5432), with your DB password:
+      # postgresql://postgres.<project-ref>:<password>@aws-<n>-eu-central-1.pooler.supabase.com:5432/postgres
+      - key: DATABASE_ADMIN_URL
+        sync: false
+      # Passwords for the two login roles the migrations create (furoo_app,
+      # furoo_platform). Generated once by Render; never shown in the repo.
+      - key: APP_DB_PASSWORD
+        generateValue: true
+      - key: PLATFORM_DB_PASSWORD
+        generateValue: true
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: PLATFORM_ADMIN_TOKEN
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      # Load the demo companies on the first start (only when the DB is empty).
+      - key: SEED_DEMO
+        value: 'true'
+      # Encrypt DB traffic; Supabase's pooler certificate is signed by Supabase's
+      # own CA. Set DATABASE_SSL=verify and DATABASE_SSL_CA=<PEM> to also verify it.
+      - key: DATABASE_SSL
+        value: require
+      - key: DATABASE_POOL_MAX
+        value: '4'
+      - key: TRUST_PROXY
+        value: '1'
+      - key: PLATFORM_API_ENABLED
+        value: 'false'
+      - key: JWT_ACCESS_TTL_SECONDS
+        value: '900'
+      - key: REFRESH_TOKEN_TTL_DAYS
+        value: '30'
+      - key: EXPORT_POLL_MS
+        value: '3000'

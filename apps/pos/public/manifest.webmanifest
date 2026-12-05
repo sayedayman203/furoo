@@ -1,0 +1,14 @@
+{
+  "name": "Furoo POS",
+  "short_name": "Furoo POS",
+  "description": "Offline-first till for Furoo branches",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b1f1d",
+  "theme_color": "#0f766e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

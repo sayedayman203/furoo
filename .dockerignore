@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+**/dist
+apps/api/var
+var
+.env
+.env.*
+!.env.example
+.git
+coverage
+*.log
+.local

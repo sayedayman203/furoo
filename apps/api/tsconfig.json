@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node10",
+    "outDir": "dist",
+    "rootDir": ".",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "sourceMap": true,
+    "types": ["node", "jest"],
+    // embedded-postgres ships ESM-only "exports" without a "types" field, which
+    // Node10 resolution cannot follow; point the compiler at its declarations.
+    "paths": { "embedded-postgres": ["../../node_modules/embedded-postgres/dist/index.d.ts"] }
+  },
+  "include": ["src", "test"]
+}
